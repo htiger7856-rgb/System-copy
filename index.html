@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Invoice (PKR)</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>Smart Invoice (PKR)</header>
+
+<div class="tab">
+    <button class="active" onclick="openPage('products', event)">Products</button>
+    <button onclick="openPage('invoice', event)">Invoice</button>
+    <button onclick="openPage('history', event)">History</button>
+</div>
+
+<div id="products" class="page" style="display:block;">
+    <h2>Products</h2>
+    <input id="productSearch" placeholder="Search products..." oninput="renderProducts()" />
+    <div id="productList"></div>
+
+    <h3>Add Product</h3>
+    <input id="pName" placeholder="Product Name" />
+    <input id="pRate" placeholder="Rate (PKR)" type="number" />
+    <button onclick="addProduct()">Add Product</button>
+</div>
+
+<div id="invoice" class="page">
+    <h2>Create Invoice</h2>
+    <input id="invoiceName" placeholder="Customer Name">
+    <input id="invoiceSearch" placeholder="Search product to add..." oninput="renderInvoiceSearch()" />
+    <div id="invoiceSearchList"></div>
+    <h3>Invoice Items</h3>
+    <div id="invoiceList"></div>
+    <h3>Total: PKR <span id="totalAmount">0</span></h3>
+    <button class="danger-btn" onclick="clearInvoice()">Clear Bill</button>
+    <button onclick="generatePDF()">Download PDF</button>
+</div>
+
+<div id="history" class="page">
+    <h2>Invoice History</h2>
+    <div id="historyList"></div>
+    <button class="danger-btn" onclick="clearHistory()">Clear History</button>
+</div>
+
+<div id="editPopup">
+    <div id="editBox">
+        <h3>Edit Product</h3>
+        <input id="editName" placeholder="Product Name">
+        <input id="editRate" placeholder="Rate (PKR)" type="number">
+        <button onclick="saveProductEdit()">Save</button>
+        <button class="danger-btn" onclick="closeEdit()">Cancel</button>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
